@@ -69,12 +69,8 @@
 <td>20. jaanuar 2026</td>
 </tr>
 <tr>
-<td><strong>Viimane push</strong></td>
-<td>5. oktoober 2026</td>
-</tr>
-<tr>
-<td><strong>Tähed / kahvlid</strong></td>
-<td>2 199 ★ / 330 kahvlit</td>
+<td><strong>Kontrollitud trunk</strong></td>
+<td><code>2410a9f553542c213f1605db8e02e70acae8e43a</code> — viimane commit 30. novembril 2026</td>
 </tr>
 <tr>
 <td><strong>Sihtversioonid</strong></td>
@@ -82,15 +78,15 @@
 </tr>
 <tr>
 <td><strong>Maht</strong></td>
-<td>19 oskust · 87 viitefaili (86 Markdown + 1 JSON-skeem) · 7 oskuste skripti · 6 jagatud skripti · 47 hindamisstsenaariumi · 7 juhendit — kokku <strong>188 faili</strong> kõigis tüüpides</td>
+<td>20 oskust · 88 viitefaili (87 Markdown + 1 JSON-skeem) · 7 oskuste skripti · 6 jagatud skripti · 52 JSON-hindamisstsenaariumi · 7 juhendit — kokku <strong>196 faili</strong></td>
 </tr>
 <tr>
 <td><strong>Staatus</strong></td>
-<td><code>archived: false</code> — aktiivne, avatud 51 teemat</td>
+<td><code>archived: false</code> — aktiivne hoidla</td>
 </tr>
 </tbody></table>
 <blockquote>
-<p><strong>Sisu pärineb</strong> hoidla <code>README.md</code>-st, <code>docs/</code>-ist, üksikutest <code>SKILL.md</code>-dest ja <code>eval/scenarios/</code>-ist seisuga 5. oktoober 2026. Kõik arvud on GitHubi API-st üle kontrollitud.</p>
+<p><strong>Kontrollitud 6. detsembril 2026.</strong> Arvud põhinevad GitHubi API failipuul ja ametliku <code>trunk</code>-haru SHA-l ülal.</p>
 </blockquote>
 <hr>
 <h2>1. Lühikokkuvõte</h2>
@@ -118,8 +114,8 @@
 </thead>
 <tbody><tr>
 <td><code>skills/</code></td>
-<td>19 oskust, igaüks oma kaustas</td>
-<td>19 × <code>SKILL.md</code> + 87 viidet (86 <code>.md</code> + <code>triage.schema.json</code>) + 7 <code>scripts/*.mjs</code></td>
+<td>20 oskust, igaüks oma kaustas</td>
+<td>20 × <code>SKILL.md</code> + 88 viidet (87 <code>.md</code> + <code>triage.schema.json</code>) + 7 <code>scripts/*.mjs</code></td>
 </tr>
 <tr>
 <td><code>shared/</code></td>
@@ -129,7 +125,7 @@
 <tr>
 <td><code>eval/scenarios/</code></td>
 <td>Hindamisstsenaariumid masinloetaval kujul</td>
-<td>47 JSON-faili</td>
+<td>52 JSON-faili + <code>README.md</code></td>
 </tr>
 <tr>
 <td><code>docs/</code></td>
@@ -196,6 +192,10 @@ wp-block-plugin · wp-site · wp-core · gutenberg
 <td><code>wp-interactivity-api</code></td>
 </tr>
 <tr>
+<td>Ability skeemad, CRUD-käitumine ja õigused</td>
+<td><code>wp-ability-development</code></td>
+</tr>
+<tr>
 <td><code>wp_register_ability</code>, <code>wp-abilities/v1</code>, <code>@wordpress/abilities</code></td>
 <td><code>wp-abilities-api</code></td>
 </tr>
@@ -243,9 +243,9 @@ wp-block-plugin · wp-site · wp-core · gutenberg
 <p>Huvitav detail: decision tree sisaldab ka <strong>veel kavandatavaid</strong> oskusi — <code>wp-build-tooling</code>, <code>wp-testing</code>, <code>wp-security</code> — mis on märgitud <code>(planned)</code>. Need ei ole veel <code>skills/</code> all olemas.</p>
 <hr>
 <h2>4. Oskuste täiskataloog</h2>
-<p>Kõik 19 oskust, rühmitatult. Tulbad: oskus, mida õpetab, viitefaile, skripte.</p>
+<p>Kõik 20 oskust, rühmitatult. Tulbad: oskus, mida õpetab, viitefaile, skripte.</p>
 <blockquote>
-<p><strong>Ebatäpsus allikas:</strong> hoidla <code>README.md</code> tabel loetleb 18 oskust, kuid <code>skills/</code> all on <strong>19 kausta</strong> — tabelist puudub <code>wp-patterns</code>. See on README puudujääk, mitte failide puudumine. <code>docs/skill-set-v1.md</code> loetleb omakorda ainult 11 esialgset oskust (v1 aluskogum), seega see fail on aegunud.</p>
+<p><strong>Ülesvoolu README puudujääk:</strong> ametliku <code>README.md</code> oskuste tabel loetleb 19 oskust, kuid <code>skills/</code> all on 20 kausta — tabelist puudub <code>wp-patterns</code>. Selles juhendis on kõik 20. <code>docs/skill-set-v1.md</code> kirjeldab ajaloolist 11 oskusega algset kogumit, mitte praegust kataloogi.</p>
 </blockquote>
 <h3>4.1 Suunamine ja tuvastus</h3>
 <p><em>Arvud veergudes „Ref&quot; ja „Skr&quot; on <code>references/</code> Markdown-failide ja <code>scripts/</code> failide arv. ¹ <code>wp-project-triage</code> ainus viide on JSON-skeem <code>triage.schema.json</code>, mitte Markdown.</em></p>
@@ -344,6 +344,12 @@ wp-block-plugin · wp-site · wp-core · gutenberg
 <td align="center">–</td>
 </tr>
 <tr>
+<td><code>wp-ability-development</code></td>
+<td>Ability sisend- ja väljundskeemide ning käitumise kujundamine ja ülevaatus</td>
+<td align="center">–</td>
+<td align="center">–</td>
+</tr>
+<tr>
 <td><code>wp-abilities-audit</code></td>
 <td>Auditeerib plugina REST-pinna ja pakub Abilities API registreeringuid</td>
 <td align="center">3</td>
@@ -419,8 +425,8 @@ wp-block-plugin · wp-site · wp-core · gutenberg
 </thead>
 <tbody><tr>
 <td><code>wp-plugin-directory-guidelines</code></td>
-<td>WordPress.org-i 18 nõuet: GPL, nimetamine, kaubamärk, trialware</td>
-<td align="center">3</td>
+<td>WordPress.org-i pluginakataloogi nõuded: GPL, nimetamine, kaubamärk, trialware</td>
+<td align="center">4</td>
 <td align="center">–</td>
 </tr>
 </tbody></table>
@@ -662,7 +668,7 @@ function naidis_render_settings_page() {
 <li><strong>Iga uus oskus peab kaasa tooma vähemalt ühe stsenaariumi</strong> <code>eval/scenarios/</code> all.</li>
 </ol>
 <h3>Hindamise hetkeseis</h3>
-<p>Oluline piirang, mida tuleb teada: hoidlas on 47 stsenaariumi, aga <strong>automatiseeritud jooksutajat ei ole veel</strong>. <code>docs/authoring-guide.md</code> ütleb selle otse välja:</p>
+<p>Oluline piirang, mida tuleb teada: hoidlas on 52 JSON-stsenaariumi, aga <strong>automatiseeritud jooksutajat ei ole veel</strong>. <code>docs/authoring-guide.md</code> ütleb selle otse välja:</p>
 <blockquote>
 <p><em>„Run the relevant scenarios manually and report the results in the pull request. This repository does not yet include an automated eval runner.&quot;</em></p>
 </blockquote>
@@ -850,14 +856,54 @@ node shared/scripts/skillpack-install.mjs --dest=../your-wp-project \
 <li>❌ <strong>Ei ole AutoClawi/MCP oskuste süsteem.</strong> Oskused järgivad Claude/Copiloti/Cursori kataloogikonventsiooni (<code>.claude/skills/</code>, <code>.github/skills/</code>). Kui paigaldad need <code>npx</code>-iga, lähevad nad <em>nende</em> assistentide kataloogidesse.</li>
 <li>❌ <strong>Ei ole WordPressi plugin ega teek.</strong> Midagi ei „installita&quot; saidile.</li>
 <li>❌ <strong>Ei sisalda valmiskoodi.</strong> Sisaldab protseduure ja kontrolle, mille järgi koodi kirjutatakse.</li>
-<li>⚠️ <strong>Ei ole veel täielik.</strong> <code>wp-build-tooling</code>, <code>wp-testing</code> ja <code>wp-security</code> on decision tree&#39;s märgitud kavandatavana. README tabelist puudub <code>wp-patterns</code>.</li>
-<li>⚠️ <strong>Hindamine on suures osas käsitsi.</strong> 47 stsenaariumi, aga automaatset jooksutajat ei ole.</li>
+<li>⚠️ <code>wp-build-tooling</code>, <code>wp-testing</code> ja <code>wp-security</code> on decision tree&#39;s märgitud kavandatavana ning neid skillikaustades ei ole.</li>
+<li>⚠️ Ametliku README tabelist puudub tegelikult olemasolev <code>wp-patterns</code>.</li>
+<li>⚠️ Hindamisstsenaariumid tuleb käsitsi läbi käia; automaatset jooksutajat ei ole.</li>
 </ul>
 <h3>Praktiline soovitus</h3>
 <p>Kogu on mõttekas siis, kui <strong>töötad päriselt WordPressi koodibaasis</strong> ja kasutad assistenti, mis toetab projektipõhiseid juhiseid (Claude Code, Copilot, Cursor, Codex). Siis anna talle WordPressi repo ette ja lase oskustel töötada — suunamine ja tuvastus teevad suurema osa raskest tööst ära.</p>
 <p>Kui projekt ei ole WordPressi koodibaas (nagu praegune <code>默认项目</code>), ei anna paigaldus midagi juurde. Kogu on siiski kasulik <strong>lugemiseks</strong> — see on üks paremini struktureeritud näiteid sellest, kuidas agendile teadmisi anda: lühike protseduur, sügavus viidetes, deterministlikud abiskriptid ja kontrollitav lõpptulemus.</p>
 <hr>
-<h2>9. Viited allikatele</h2>
+<h2>9. Meie üheksa paigaldatud oskuse kasutamine</h2>
+<p>Meil on paigaldatud üheksa ametlikku oskust. Codex loeb oskuste kirjeldusi ja valib ülesandega sobivad oskused; kõik üheksa ei käivitu iga päringu puhul. Olulise töö puhul nimeta vajalikud oskused ise. Oskused annavad tööjuhised ega ühenda iseseisvalt WordPressi, Pantheoni ega andmebaasiga.</p>
+<table><thead><tr><th>Oskus</th><th>Millal kasutada</th></tr></thead><tbody><tr><td><code>wordpress-router</code></td><td>Alusta WordPressi koodibaasi puudutavat ülesannet; see suunab sobiva töövoo juurde.</td></tr>
+<tr><td><code>wp-project-triage</code></td><td>Selgita välja projekti liik, olemasolevad tööriistad ja versioonisignaalid. Tuvastusabi on lugemispõhine.</td></tr>
+<tr><td><code>wp-wpcli-and-ops</code></td><td>WP-CLI, andmebaasi, varunduse, multisite'i, vahemälu või serveritoimingute kavandamisel. Enne kirjutamist kontrolli varukoopiat ja taastamist.</td></tr>
+<tr><td><code>wp-performance</code></td><td>Jõudlusprobleemi uurimisel: profiilimine, aeglased päringud, vahemälu ja mõõtmised.</td></tr>
+<tr><td><code>wp-rest-api</code></td><td>REST-marsruudi, autentimise, sisendi valideerimise või vastuse skeemi kavandamisel või auditeerimisel.</td></tr>
+<tr><td><code>wp-abilities-api</code></td><td>WordPress Abilities API registreerimise, lubade ja REST/MCP kasutuse kavandamisel.</td></tr>
+<tr><td><code>wp-ability-development</code></td><td>Üksiku ability sisendite, väljundite, veakäitumise ja muudatuste kokkusobivuse kujundamisel.</td></tr>
+<tr><td><code>wp-abilities-audit</code></td><td>Plugina REST-pinna ülevaatamisel ja sobivate abilities tuvastamisel.</td></tr>
+<tr><td><code>wp-abilities-verify</code></td><td>Ability annotatsioonide, näiteks <code>readonly</code>, kontrollimisel tegeliku callback'i käitumise vastu.</td></tr></tbody></table>
+<h3>Miks pole ülejäänud 11 paigaldatud?</h3>
+<p>Need 11 on olemas ametlikus hoidlas. Kontrollisin nende kasutusotstarbeid, kuid neid ei paigaldatud ega katsetatud eraldi projektides, sest need keskenduvad arendus- ja disainitöödele, mida meie igapäevase halduse töövoog praegu ei vaja. See ei tähenda, et need oleksid kasutud: sobiva klienditellimuse korral tasub vastav oskus lisada.</p>
+<table><thead><tr><th>Oskus</th><th>Millise töö jaoks</th></tr></thead><tbody><tr><td><code>blueprint</code></td><td>WordPress Playgroundi Blueprint JSON-i loomine ja kontrollimine.</td></tr>
+<tr><td><code>wp-block-development</code></td><td>Kohandatud Gutenbergi plokkide arendus ja migratsioonid.</td></tr>
+<tr><td><code>wp-block-themes</code></td><td>Plokiteemade theme.json, mallid ja Site Editori tõrkeotsing.</td></tr>
+<tr><td><code>wp-env</code></td><td>Kohaliku Dockeril põhineva WordPressi arenduskeskkonna käivitamine ja seadistamine.</td></tr>
+<tr><td><code>wp-interactivity-api</code></td><td>Esikülje interaktiivse Gutenbergi funktsionaalsuse arendus.</td></tr>
+<tr><td><code>wp-patterns</code></td><td>Gutenbergi plokimustrite disain, registreerimine ja ligipääsetavus.</td></tr>
+<tr><td><code>wp-phpstan</code></td><td>WordPressi PHP-koodi staatiline kvaliteedikontroll Composer/PHPStan abil.</td></tr>
+<tr><td><code>wp-playground</code></td><td>Ajutiste Playgroundi keskkondade käivitamine, jagamine ja tõrkeotsing.</td></tr>
+<tr><td><code>wp-plugin-development</code></td><td>Kohandatud pluginate arendus, turve ja väljaandmine.</td></tr>
+<tr><td><code>wp-plugin-directory-guidelines</code></td><td>Plugina WordPress.org kataloogi nõuete ja Plugin Checki ülevaatus.</td></tr>
+<tr><td><code>wpds</code></td><td>WordPress Design Systemi komponentidega UI arendus; eeldab töötavat WPDS MCP serverit.</td></tr></tbody></table>
+<p>Need oskused avavad eraldi teenusevõimalusi, näiteks plokiteema ja mustrite arendus, Gutenbergi plokkide loomine, plugina kvaliteedi- või kataloogikontroll ja staatiline analüüs. Need lisatakse siis, kui konkreetne töö seda vajab.</p>
+<h3>Kas see on automaatne?</h3>
+<p>Codex leiab paigaldatud oskused <code>.agents/skills</code> kataloogidest ja valib sobiva(d) tööülesande järgi. See on valikuline suunamine: üheksa oskust ei loeta tervikuna iga kord läbi ja spetsialisti oskus rakendub ainult siis, kui töö vastab selle kirjeldusele. Selles kontrollis laadis Codex CLI päriselt <code>wordpress-router</code> ja <code>wp-project-triage</code> ning kasutas triage'i lugemispõhist tuvastusskripti kohaliku WordPressi teema liigitamiseks; faile ei muudetud.</p>
+<p>ChatGPT Businessi või Worki jaoks ei teki need kasutaja arvuti <code>.agents/skills</code> kataloogist automaatselt. Oskused tuleb vastavas tootes eraldi lisada ja nende kättesaadavus sõltub tööruumi võimalustest. Siin pole nende importimise ühendust kontrollitud.</p>
+<h3>Töövoog igapäevaseks kasutuseks</h3>
+<ol>
+<li>Ütle, millist WordPressi projekti või saiti ülesanne puudutab ja kas töö peab jääma lugemispõhiseks.</li>
+<li>Koodibaasiülesande puhul palu alustada <code>wordpress-router</code> ja <code>wp-project-triage</code> oskustest.</li>
+<li>Lisa sobiv erioskuse nimi, näiteks <code>wp-rest-api</code> või <code>wp-performance</code>.</li>
+<li>Enne live- või kirjutamistoimingut nõua sihtkeskkonna, õiguste, varukoopia ja taastamisviisi kontrolli. Oskus ise ei anna luba ega tee neid kontrolle.</li>
+<li>Palu tulemus, täpsed käsud ja testimata asjaolud kirja panna.</li>
+</ol>
+<h3>Näidisprompt</h3>
+<pre><code>Vaata üle see WordPressi projekt. Kasuta wordpress-routerit ja wp-project-triage’t ning seejärel sobivat erioskust. Jää lugemispõhiseks: ära muuda saiti ega andmebaasi. Enne iga kirjutavat või kaugtoimingut nimeta, millist varukoopiat ja taastamisviisi kontrollisid. Pane kirja kasutatud käsud, leiud ja testimata osad.</code></pre>
+<hr>
+<h2>10. Viited allikatele</h2>
 <table>
 <thead>
 <tr>
@@ -907,11 +953,11 @@ node shared/scripts/skillpack-install.mjs --dest=../your-wp-project \
 </tr>
 <tr>
 <td><a href="https://github.com/WordPress/agent-skills/tree/trunk/eval/scenarios"><code>eval/scenarios/</code></a></td>
-<td>47 hindamisstsenaariumi</td>
+<td>52 JSON-hindamisstsenaariumi</td>
 </tr>
 </tbody></table>
 <hr>
-<p><em>Dokument koostatud 5. oktoobril 2026. Kõik hoidla kohta käivad arvud ja failinimed on kontrollitud GitHubi API ja algfailide vastu. Illustreeriv PHP-kood jaotises 5C on minu koostatud näide, mis rakendab hoidla protseduuri — mitte hoidla sisu. Diagrammid pildikaustas <code>pildid/</code> on minu joonistatud (SVG + PNG), mitte hoidla materjalid.</em></p>
+<p><em>Juhend uuendatud 6. detsembril 2026; ametliku hoidla hetkeversioon on märgitud ülal. Illustreeriv PHP-kood jaotises 5C on minu koostatud näide, mis rakendab hoidla protseduuri — mitte hoidla sisu. Diagrammid pildikaustas <code>pildid/</code> on minu joonistatud (SVG + PNG), mitte hoidla materjalid.</em></p>
 
 </main>
 </body>
